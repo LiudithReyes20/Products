@@ -1,0 +1,13 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <SelectDialog
+ 
+    title="{i18n>companyName}"
+    items="{ path: 'odataNorthwind>/Suppliers' }"
+    search="onSearchCompanyName"
+    confirm="onConfirmCompanyName"
+    cancel="onCancelCompanyName"
+    contentWidth="400px"
+    contentHeight="500px">
+    <StandardListItem title="{odataNorthwind>CompanyName}" />
+  </SelectDialog>
+</core:FragmentDefinition>

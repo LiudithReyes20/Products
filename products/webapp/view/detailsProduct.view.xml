@@ -1,0 +1,158 @@
+<mvc:View controllerName="alfagroup.products.controller.detailsProduct"
+          displayBlock="true"
+          xmlns:mvc="sap.ui.core.mvc"
+          xmlns="sap.m"
+          xmlns:vbm="sap.ui.vbm"
+          xmlns:tnt="sap.tnt">
+  <Page>
+    <customHeader>
+      <Bar>
+        <contentLeft>
+          <Button icon="sap-icon://nav-back" press="onBackDetails" class="bottonstyle boldText1"></Button>
+          <Text text="Back"  class="bottonstyle boldText1"/>
+        </contentLeft>
+      </Bar>
+    </customHeader> 
+  <Panel>
+    <FlexBox height="100px" justifyContent="SpaceBetween" alignItems="Center">
+    <VBox alignItems="Center">
+      <items>
+        <Title text="{odataNorthwind>Category/CategoryName}" class="boldText1"/>
+        <Title text="{odataNorthwind>ProductName}" class="boldText1"/>
+      </items>
+    </VBox>
+    <HBox justifyContent="End"> 
+      <Image src="{parts: ['odataNorthwind>Category/Picture'], formatter: '.formatPhoto'}" class="sapUiTinyMarginEnd"/>
+    </HBox>
+    </FlexBox>
+  </Panel>
+
+  <Panel>        
+    <content >
+      <IconTabBar class="highlightedTabs">              
+        <items>
+          <IconTabFilter text="{i18n>productInfo}">
+            <Panel>
+              <HBox wrap="Wrap" >
+                <!--General Information-->
+                <VBox class="sapUiSmallMargin" width="40%">
+                  <Text text="{i18n>genInf}" class="boldText2 sapUiSmallMarginBottom"/>
+                  <HBox>
+                  <!--1er Bloque de General Information-->
+                    <VBox class="sapUiMediumMarginBottom" width="40%">
+                      <Text text="{i18n>productId}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>ProductID}" class="sapUiSmallMarginBottom"/>
+
+                      <Text text="{i18n>productname}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>ProductName}" class="sapUiSmallMarginBottom"/>
+                    </VBox>
+                    <VBox class="sapUiSmallMarginBegin" width="40%">
+                      <Text text="{i18n>quantityperUnit}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>QuantityPerUnit}" class="sapUiSmallMarginBottom"/>
+
+                      <Text text="{i18n>unitprice}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>UnitPrice}" class="sapUiSmallMarginBottom"/>
+                    </VBox>
+                  </HBox>
+                </VBox>
+                <!--2do bloque Stock Information-->
+                <VBox class="sapUiSmallMargin" width="40%">
+                  <Text text="{i18n>stockInf}" class="boldText2 sapUiSmallMarginBottom"/>
+                  <HBox>
+                    <VBox width="40%">
+                      <Text text="{i18n>unitInStock}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>UnitsInStock}" class="sapUiSmallMarginBottom"/>
+
+                      <Text text="{i18n>availability}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <ObjectStatus text="{path: 'odataNorthwind>UnitsInStock', formatter: '.formatter.formatAvailabilityText'}"
+                                      state="{path: 'odataNorthwind>UnitsInStock', formatter: '.formatter.formatAvailabilityState'}"
+                                      icon="{path: 'odataNorthwind>UnitsInStock', formatter: '.formatter.formatAvailabilityIcon'}" />
+                    </VBox>
+                    <VBox class="sapUiSmallMarginBegin" width="40%">
+                      <Text text="{i18n>unitOnOrder}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>UnitsOnOrder}" class="sapUiSmallMarginBottom"/>
+
+                      <Text text="{i18n>reorderlevel}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>ReorderLevel}" class="sapUiSmallMarginBottom"/> 
+
+                      <Text text="{i18n>status}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <ObjectStatus text="{= ${odataNorthwind>Discontinued} ? 'Discontinued' : 'Available' }"
+                                      state="{= ${odataNorthwind>Discontinued} ? 'Error' : 'Success' }"
+                                      icon="{= ${odataNorthwind>Discontinued} ? 'sap-icon://error' : 'sap-icon://status-completed' }" />
+                    </VBox>
+                  </HBox>
+                </VBox>
+              </HBox>
+            </Panel>
+          </IconTabFilter>
+          <!--pestaña de supplier information-->
+          <IconTabFilter text="{i18n>supplierInfo}">
+            <Panel>
+              <HBox wrap="Wrap" alignItems="Start">
+                <!--1er bloque General Information-->
+                <VBox class="sapUiSmallMargin" width="40%">
+                  <Text text="{i18n>genInf}" class="boldText2 sapUiSmallMarginBottom"/>
+                  <HBox>
+                    <VBox width="40%">
+                      <Text text="{i18n>supplierID}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>Supplier/SupplierID}" class="sapUiSmallMarginBottom"/>
+
+                      <Text text="{i18n>companyname}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>Supplier/CompanyName}" class="sapUiSmallMarginBottom"/>
+                    </VBox>
+                    <VBox class="sapUiSmallMarginBegin" width="40%">
+                      <Text text="{i18n>contactName}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>Supplier/ContactName}" class="sapUiSmallMarginBottom"/>
+
+                      <Text text="{i18n>contactTitle}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>Supplier/ContactTitle}" class="sapUiSmallMarginBottom"/>
+                    </VBox >
+                  </HBox>
+                </VBox>
+                <!--2do bloque Contact Information-->
+                <VBox class="sapUiSmallMargin" width="40%">
+                  <Text text="{i18n>contacInf}" class="boldText2 sapUiSmallMarginBottom"/>
+                  <HBox>
+                    <VBox width="40%">
+                      <Text text="{i18n>address}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>Supplier/Address}" class="sapUiSmallMarginBottom"/>
+
+                      <Text text="{i18n>city}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>Supplier/City}" class="sapUiSmallMarginBottom"/>
+                    </VBox>
+
+                    <VBox width="40%">
+                      <Text text="{i18n>region}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>Supplier/Region}" class="sapUiSmallMarginBottom"/>
+
+                      <Text text="{i18n>postalCode}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>Supplier/PostalCode}" class="sapUiSmallMarginBottom"/>
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginBegin" width="40%">
+                      <Text text="{i18n>country}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>Supplier/Country}" class="sapUiSmallMarginBottom"/>
+
+                      <Text text="{i18n>phone}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>Supplier/Phone}" class="sapUiSmallMarginBottom"/> 
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginBegin" width="40%">
+                      <Text text="{i18n>fax}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>Supplier/Fax}" class="sapUiSmallMarginBottom"/> 
+
+                      <Text text="{i18n>homePage}" class="boldText1 sapUiTinyMarginEnd"/>
+                      <Text text="{odataNorthwind>Supplier/HomePage}" class="sapUiSmallMarginBottom"/>
+                    </VBox>
+
+                  </HBox>
+                </VBox>
+              </HBox>
+            </Panel>
+          </IconTabFilter>
+        </items>
+      </IconTabBar>
+    </content>
+  </Panel>
+  </Page>
+</mvc:View>

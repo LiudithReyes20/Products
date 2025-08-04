@@ -1,0 +1,86 @@
+/* Enter your custom styles here */
+.boldText {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.boldText1 {
+  font-weight: bold;
+}
+
+.boldText2 {
+  font-weight: bold;
+  font-size: 1.0rem;
+}
+
+.boldText3 {
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+.miLabelVerde {
+  font-weight: bold;
+  color: #000000 !important;
+}
+/*Pestañas*/
+.highlightedTabs .sapMITBFilter.sapMITBSelected {
+  background-color: rgba(25, 89, 239, 0.222);
+  font-weight: bold;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  margin: 0 !important;
+  color: #004080 !important;
+  box-shadow: inset 0 -2px 0 rgba(25, 89, 239, 0.222);
+}
+.sapMITBFilter {
+  padding: 0.4rem 0.8rem !important;
+  margin: 0 !important;
+  border-radius: 6px;
+}
+
+/*estilos de selects*/
+.sapMSltLabel.low-availability {
+  color: #f53232;
+}
+.sapMSltLabel.medium-availability {
+  color: #e76500;
+}
+.sapMSltLabel.high-availability {
+  color: #30914c;
+}
+.sapMSltLabel.discontinued {
+  color: #f53232 !important;
+}
+.sapMSltLabel.available {
+  color: #30914c !important;
+}
+.styledLabel{
+  font-weight: bold;
+  color: #000000 !important;
+  
+}
+.bottonstyle .sapMBtnInner {
+  background-color: rgba(25, 89, 239, 0.222) !important;
+  color: #000000 !important;
+  border-radius: 15px !important;
+  border: none !important;
+  height: 25px !important;
+  padding: 0 20px !important;
+  font-size: 16px !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+}
+.bottonstyle .sapMBtnIcon {
+  color: #000000 !important;
+  font-size: 16px !important;
+}
+.bottonstyle {
+  margin: 5px !important;
+}
+* {
+  font-family: 'Trebuchet MS', sans-serif;
+}
+.styleTable .sapMLIB:nth-child(odd) {
+  background-color: rgba(25, 89, 239, 0.059) !important;
+}
+.styleTable .sapMLIB:nth-child(even) {
+  background-color: #f9f9f9 !important;
+}

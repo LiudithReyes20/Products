@@ -1,0 +1,59 @@
+<mvc:View controllerName="alfagroup.products.controller.product"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+    <Page id="page" title="{i18n>title}" titleAlignment="Center">
+        <Panel>
+        <FlexBox direction="Column" alignItems="Center" justifyContent="Center" class="formContainer">
+            <HBox wrap="Wrap" justifyContent="Center" alignItems="Center" class="sapUiSmallMargin">
+
+                <Label id="labelProductID" labelFor="inputProductID" text="{i18n>productID}" class="styledLabel sapUiSmallMargin"/>
+                <Input id="inputProductID" value="{/ProductID}" maxLength="10" width="150px" class="sapUiSmallMarginEnd"/>
+
+                <Label id="labelCompanyName" labelFor="multiCompanyName" text="{i18n>companyName}" class="styledLabel sapUiSmallMargin"/>
+                <MultiInput id="multiCompanyName" showValueHelp="true" width="150px" valueHelpRequest="handleValueHelpCompanyName" 
+                tokenUpdate="onTokenUpdateCompanyName"/>
+
+                <Label id="labelCategoryName" labelFor="multiCategoryName" text="{i18n>categoryName}" class="styledLabel sapUiSmallMargin"/>
+                <MultiInput id="multiCategoryName" showValueHelp="true" width="150px" valueHelpRequest="handleValueHelpCategoryName" 
+                tokenUpdate="onTokenUpdateCategoryName"/>
+
+                <Label id="labelAvailability" labelFor="selectAvailability" text="{i18n>Availability}" class="styledLabel sapUiSmallMargin"/>
+                <Select id="selectAvailability" width="150px" forceSelection="false"  change="onChangeAvailability">
+                    <items>
+                        <core:ListItem key="Low Availability" text="Low Availability" icon="sap-icon://error" class="red-item"/>
+                        <core:ListItem key="Availability" text="Availability" icon="sap-icon://alert"/>
+                        <core:ListItem key="High Availability" text="High Availability" icon="sap-icon://status-positive"/>
+                    </items>
+                </Select>
+
+                <Label id="labelDiscontinued" labelFor="selectDiscontinued" text="{i18n>Discontinued}" class="styledLabel sapUiSmallMargin"/>
+                <Select id="selectDiscontinued" width="150px" forceSelection="false" change="onChangeDiscontinued">
+                    <items>
+                        <core:ListItem key="true" text="Discontinued" icon="sap-icon://error"/>
+                        <core:ListItem key="false" text="Availability" icon="sap-icon://status-completed"/>
+                    </items>
+                </Select>
+
+                <Label id="labelReorderLevel" labelFor="rangeSliderReorderLevel" text="{i18n>reorderLevel}" class="sapUiSmallMargin miLabelVerde"/>
+                <RangeSlider id="rangeSliderReorderLevel" showAdvancedTooltip="true" range="{/RS1}" min="0" max="50" width="150px"
+                             liveChange=".onSliderChange" class="sapUiSmallMarginEnd"/>
+
+            </HBox>
+            </FlexBox>
+            <FlexBox justifyContent="Center">
+                <items>
+                    <Button id="btnFilter" text="{i18n>btnFilter}" icon="sap-icon://search" press="onFilter" class="bottonstyle sapUiSmallMarginEnd boldText1"/>
+                    <Button id="btnClearFilter" text="{i18n>btnClearFilter}" press="onClearFilter" class="bottonstyle sapUiSmallMarginEnd boldText1"/>
+                </items>
+            </FlexBox>
+            <FlexBox justifyContent="End">
+                <items>
+                    <Button icon="sap-icon://download" text="Download" press=".onExportExcel" class="bottonstyle boldText1"/> 
+                </items>
+            </FlexBox>
+            <core:Fragment fragmentName="alfagroup.products.fragment.TableProduct" type="XML"/>
+        </Panel>
+    </Page>   
+</mvc:View>

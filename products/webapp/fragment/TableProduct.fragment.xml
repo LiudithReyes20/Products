@@ -1,0 +1,89 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+    <Panel>
+        <Table id="tableProducts" headerText="Products"
+               items="{ path: 'odataNorthwind>/Products',parameters: {expand:  'Category,Supplier'}}" class="styleTable">
+            <columns>
+                <Column> 
+                    <header>
+                        <Label text="{i18n>productID}"/>
+                    </header>
+                </Column>
+                <Column>
+                    <header>
+                        <Label text="{i18n>productName}"/>
+                    </header>
+                </Column>
+                <Column > 
+                     <header>
+                        <Label text="{i18n>companyName}"/>
+                    </header>
+                </Column>
+                <Column > 
+                     <header>
+                        <Label text="{i18n>categoryName}"/>
+                    </header>
+                </Column>
+                <Column > 
+                     <header>
+                        <Label text="{i18n>quantityPerUnit}"/>
+                    </header>
+                </Column>
+                <Column > 
+                     <header>
+                        <Label text="{i18n>unitPrice}"/>
+                    </header>
+                </Column>
+                <Column > 
+                     <header>
+                        <Label text="{i18n>unitsInStock}"/>
+                    </header>
+                </Column>
+                <Column > 
+                     <header>
+                        <Label text="{i18n>Availability}"/>
+                    </header>
+                </Column>
+                <Column >
+                     <header>
+                        <Label text="{i18n>unitsOnOrder}"/>
+                    </header>
+                </Column>
+                 <Column > 
+                     <header>
+                        <Label text="{i18n>reorderLevel}"/>
+                    </header>
+                </Column>
+                <Column > 
+                     <header>
+                        <Label text="{i18n>discontinued}"/>
+                    </header>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem type="Navigation" press="showDetailsProducts">
+                    <cells>
+
+                        <Text text="{odataNorthwind>ProductID}"/>
+                        <Text text="{odataNorthwind>ProductName}"/>
+                        <Text text="{odataNorthwind>Supplier/CompanyName}"/>
+                        <Text text="{odataNorthwind>Category/CategoryName}"/>
+                        <Text text="{odataNorthwind>QuantityPerUnit}"/>
+                        <Text text="{odataNorthwind>UnitPrice}"/>
+                        <Text text="{odataNorthwind>UnitsInStock}"/>
+                        <ObjectStatus text="{path: 'odataNorthwind>UnitsInStock', formatter: '.formatter.formatAvailabilityText'}"
+                                      state="{path: 'odataNorthwind>UnitsInStock', formatter: '.formatter.formatAvailabilityState'}"
+                                      icon="{path: 'odataNorthwind>UnitsInStock', formatter: '.formatter.formatAvailabilityIcon'}" />
+                        <Text text="{odataNorthwind>UnitsOnOrder}"/>
+                        <Text text="{odataNorthwind>ReorderLevel}"/>
+                        <ObjectStatus text="{= ${odataNorthwind>Discontinued} ? 'Discontinued' : 'Available' }"
+                                      state="{= ${odataNorthwind>Discontinued} ? 'Error' : 'Success' }"
+                                      icon="{= ${odataNorthwind>Discontinued} ? 'sap-icon://error' : 'sap-icon://status-completed' }" />
+
+                        
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+        
+    </Panel>
+</core:FragmentDefinition>
