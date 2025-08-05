@@ -1,7 +1,14 @@
 <core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
     <Panel>
-        <Table id="tableProducts" headerText="Products"
-               items="{ path: 'odataNorthwind>/Products',parameters: {expand:  'Category,Supplier'}}" class="styleTable">
+        <Table id="tableProducts" items="{ path: 'odataNorthwind>/Products', parameters: { expand: 'Category,Supplier' } }" class="styleTable">
+    <headerToolbar>
+        <Toolbar>
+            <Label id="productCountLabel" text="Products" design="Bold" class="boldText2" />
+            <ToolbarSpacer />
+            <Button icon="sap-icon://download" text="Download excel" press=".onExportExcel" class="bottonstyles" /> 
+            <Button icon="sap-icon://download" text="Download pdf" press="downloadpdf" class="bottonstyles" /> 
+        </Toolbar>
+    </headerToolbar>
             <columns>
                 <Column> 
                     <header>
@@ -62,7 +69,6 @@
             <items>
                 <ColumnListItem type="Navigation" press="showDetailsProducts">
                     <cells>
-
                         <Text text="{odataNorthwind>ProductID}"/>
                         <Text text="{odataNorthwind>ProductName}"/>
                         <Text text="{odataNorthwind>Supplier/CompanyName}"/>
@@ -78,12 +84,9 @@
                         <ObjectStatus text="{= ${odataNorthwind>Discontinued} ? 'Discontinued' : 'Available' }"
                                       state="{= ${odataNorthwind>Discontinued} ? 'Error' : 'Success' }"
                                       icon="{= ${odataNorthwind>Discontinued} ? 'sap-icon://error' : 'sap-icon://status-completed' }" />
-
-                        
                     </cells>
                 </ColumnListItem>
             </items>
         </Table>
-        
     </Panel>
 </core:FragmentDefinition>

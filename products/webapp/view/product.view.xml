@@ -48,11 +48,6 @@
                     <Button id="btnClearFilter" text="{i18n>btnClearFilter}" press="onClearFilter" class="bottonstyle sapUiSmallMarginEnd boldText1"/>
                 </items>
             </FlexBox>
-            <FlexBox justifyContent="End">
-                <items>
-                    <Button icon="sap-icon://download" text="Download" press=".onExportExcel" class="bottonstyle boldText1"/> 
-                </items>
-            </FlexBox>
             <core:Fragment fragmentName="alfagroup.products.fragment.TableProduct" type="XML"/>
         </Panel>
     </Page>   

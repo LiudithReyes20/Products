@@ -23,10 +23,11 @@ sap.ui.define([
                 oView.setModel(oModel);
 
                 var oTable = oView.byId("tableProducts");
+                var oLabel = oView.byId("productCountLabel");
 
                 oTable.attachUpdateFinished(function (oEvent) {
                     var iCount = oEvent.getParameter("total");
-                    oTable.setHeaderText("Products (" + iCount + ")");
+                    oLabel.setText("Products (" + iCount + ")");
                 });
 
                 var oSelect = this.byId("selectAvailability");
@@ -79,10 +80,8 @@ sap.ui.define([
                 var sSelectedText = oEvent.getParameter("selectedItem").getText();
                 var $label = this.byId("selectDiscontinued").$().find(".sapMSltLabel");
 
-                // Remover clases anteriores
                 $label.removeClass("discontinued available");
-
-                // Agregar clase según el texto seleccionado
+                
                 if (sSelectedText === "Discontinued") {
                     $label.addClass("discontinued");
                 } else if (sSelectedText === "Availability") {
@@ -256,29 +255,33 @@ sap.ui.define([
                 this.getView().getModel().setProperty("/RS1", aRange);
             },
             onExportExcel: function () {
+                //aqui accedemos a la tabla con el byId
                 var oTable = this.byId("tableProducts");
+                //aqui accedemos a los items osea al contenido de la tabla
                 var aItems = oTable.getItems();
+                //creamos un array para guardar los items que tengamos en ese momento en la tabla
                 var aExportData = [];
+                //aqui comienza el blucle 
                 var that = this;
-            
-                aItems.forEach(function(oItem) {
+                //accedemos al blucle el cual recorrerara todos los items para saber su infromacion
+                aItems.forEach(function (oItem) {
+                    //creamos la variable cell el cual lo pondremos para que el bucle pueda recorrer los itemms
                     var cells = oItem.getCells();
-            
-                    // Indexes basados en el orden de tus columnas (ajusta si cambias columnas)
+                    //se le asigna una variable a nuetsro item para despues usarla y exportarla en el XLSX accedemos al variable cell y el [] tiene que ri enumerado por numero 
+                    //de fila asi como este en nuetsra tabla para evitar confucion del las tabla a la hora de exportar y con el ggetText extraermos la informacion de la tabla
+
                     var productID = cells[0].getText();
                     var productName = cells[1].getText();
-                    var companyName = cells[2].getText();  // Celda Supplier/CompanyName
-                    var categoryName = cells[3].getText(); // Celda Category/CategoryName
+                    var companyName = cells[2].getText();
+                    var categoryName = cells[3].getText();
                     var quantityPerUnit = cells[4].getText();
                     var unitPrice = cells[5].getText();
                     var unitsInStock = cells[6].getText();
                     var availability = that.formatter.formatAvailabilityText(parseInt(unitsInStock, 10));
                     var unitsOnOrder = cells[8].getText();
                     var reorderLevel = cells[9].getText();
-            
-                    // Para discontinued, es un ObjectStatus, así que obtenemos su texto:
                     var discontinuedStatus = cells[10].getText();
-            
+                    //aqui exportamos y le damos el nombre que queramos que tenga en la tabla y recuperamos infromacion con la variable que agignamos anteriormente 
                     aExportData.push({
                         "Product ID": productID,
                         "Product Name": productName,
@@ -293,13 +296,105 @@ sap.ui.define([
                         "Discontinued": discontinuedStatus
                     });
                 });
-            
-                var ws = XLSX.utils.json_to_sheet(aExportData);
-                var wb = XLSX.utils.book_new();
-                XLSX.utils.book_append_sheet(wb, ws, "Productos");
-                XLSX.writeFile(wb, "Productos.xlsx");
-            }
 
+                var ws = XLSX.utils.json_to_sheet(aExportData);//creamos una nueva hora con la infromacion de los items
+                var wb = XLSX.utils.book_new();//creamos un nuevo libro de excel
+                XLSX.utils.book_append_sheet(wb, ws, "Products");//agrega la hora con nuestra informacion a un nuevo libro
+                XLSX.writeFile(wb, "Products.xlsx");//guarda el libro con el titulo Products.xlsx
+            },
+            downloadpdf: function () {
+                var oTable = this.byId("tableProducts");
+                var aItems = oTable.getItems();
+                var rows = [];
+            
+                var headers = [
+                    "Product ID",
+                    "Product Name",
+                    "Company Name",
+                    "Category Name",
+                    "Quantity Per Unit",
+                    "Unit Price",
+                    "Units In Stock",
+                    "Availability",
+                    "Units On Order",
+                    "Reorder Level",
+                    "Discontinued"
+                ];
+            
+                aItems.forEach(function (oItem) {
+                    var cells = oItem.getCells();
+            
+                    var productID = cells[0].getText() || "";
+                    var productName = cells[1].getText() || "";
+                    var companyName = cells[2].getText() || "";
+                    var categoryName = cells[3].getText() || "";
+                    var quantityPerUnit = cells[4].getText() || "";
+                    var unitPrice = cells[5].getText() || "";
+                    var unitsInStock = cells[6].getText() || "";
+            
+                    var unitsInStockNum = parseInt(unitsInStock, 10);
+                    var availabilityText = "";
+                    if (unitsInStockNum < 10) {
+                        availabilityText = "Low Availability";
+                    } else if (unitsInStockNum <= 20) {
+                        availabilityText = "Availability";
+                    } else {
+                        availabilityText = "High Availability";
+                    }
+            
+                    var unitsOnOrder = cells[8].getText() || "";
+                    var reorderLevel = cells[9].getText() || "";
+                    var discontinued = cells[10].getText() || "";
+            
+                    var row = [
+                        productID,
+                        productName,
+                        companyName,
+                        categoryName,
+                        quantityPerUnit,
+                        unitPrice,
+                        unitsInStock,
+                        availabilityText,
+                        unitsOnOrder,
+                        reorderLevel,
+                        discontinued
+                    ];
+            
+                    rows.push(row);
+                });
+            
+                var docDefinition = {
+                    pageSize: 'A4',
+                    pageOrientation: 'landscape',
+                    pageMargins: [20, 20, 20, 20],
+                    content: [
+                        {
+                            style: "header",
+                            alignment: "center",
+                            text: "PRODUCTS"
+                        }, 
+                        {
+                            table: {
+                                headerRows: 1,
+                                widths: ['auto', 'auto', 120, 120, 'auto', 'auto', 'auto', 'auto', 'auto', 'auto', 'auto'],
+                                body: [headers, ...rows]
+                            }
+                        }
+                    ],
+                    styles: {
+                        header: {
+                            fontSize: 16,
+                            bold: true
+                        }
+                    },
+                    defaultStyle: {
+                        fontSize: 9
+                    }
+                };
+            
+                pdfMake.createPdf(docDefinition).download("products.pdf");
+            }
+            
 
         });
     });
